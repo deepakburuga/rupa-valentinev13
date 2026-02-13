@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rupa ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+/* Floating Hearts FIXED */
+.heart {
+    position: fixed;
+    font-size: 32px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-30vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Rupa ❤️ Forever</h1>
+</div>
+
+<script>
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    
+    // Random duration (natural feel)
+    const duration = 4 + Math.random() * 3;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
+}
+
+// Start instantly with some hearts
+for (let i = 0; i < 10; i++) {
+    createHeart();
+}
+
+// Continuous floating
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
